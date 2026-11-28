@@ -1,102 +1,102 @@
 # Gothic Lock Picking
 
-Мод добавляет в Minecraft сундуки со взломом замка-мини-игры на пластинах — по мотивам Gothic 1 Remake. Замок можно открыть только отмычкой, подобрав правильные позиции пластин; ошибки ломают отмычку, а навык взлома упрощает схему.
+Turns structure chests into Gothic-style plate locks: pick the right positions with your lockpick to open them and claim better loot.
 
-Сундуки с замками появляются сами: нетронутые ванильные сундуки в структурах с шансом **66%** превращаются в замкнутые. Сложность и лут зависят от того, где находится сундук. Для авторов карт есть свои готовые профили замков и команды.
+This NeoForge mod adds `gothiclockpicking:lockpick_chest`, a chest with a plate-based lockpicking minigame inspired by Gothic 1 Remake. You can only open it with a lockpick by setting all plates to the correct positions; mistakes break picks, and lockpicking skill makes the mechanism more forgiving.
 
-## Требования
+Locked chests appear on their own: untouched vanilla chests in generated structures have a **66%** chance to become locked. Difficulty and loot depend on where the chest is. Map authors can also define their own lock profiles and assign them with commands.
+
+## Requirements
 
 - Minecraft **1.21.1**
-- NeoForge **21.1.268** (диапазон загрузчика `[1,)`)
-- Java **21** — только для сборки из исходников; игроку достаточно NeoForge
+- NeoForge **21.1.268** (loader range `[1,)`)
+- Java **21** — only for building from source; players just need NeoForge
 
-Сторонние моды не требуются. Мод работает и на клиенте, и на сервере; правила присылаются клиенту при открытии экрана взлома.
+No other mods are required. The mod runs on both client and server; the rules are sent to the client when the lock screen opens.
 
-## Установка
+## Installation
 
-1. Соберите мод: `sh gradlew build` (в репозитории `gradlew` без execute-бита, поэтому `sh` обязателен).
-2. Возьмите `build/libs/gothiclockpicking-1.0.0.jar`.
-3. Положите jar в папку `mods` и клиента, и сервера.
+1. Build the mod: `sh gradlew build` (this repository's `gradlew` has no execute bit, so `sh` is required).
+2. Take `build/libs/gothiclockpicking-1.0.0.jar`.
+3. Put the jar into the `mods` folder on both the client and the server.
 
-Готовые сборки пока не публикуются — установка только через сборку из репозитория.
+Prebuilt releases are not published yet — install by building from the repository.
 
-## Что нужно знать игроку
+## What players should know
 
-- Отмычки крафтятся по рецепту мода; также подходят любые предметы из тега `gothiclockpicking:lockpicks`.
-- Навык взлома по умолчанию берётся из цели скорборда `stat_lockpicking` (уровни 0/1/2). Чем выше уровень, тем больше ошибок разрешено и тем больше связей между пластинами убирается.
-- Уровень 0: 1 ошибка, при поломке отмычки пластины сбрасываются на старт. Уровни 1 и 2: 2 и 3 ошибки, прогресс сохраняется.
-- По умолчанию сундуки **общие**: первый вскрывший превращает замок в обычный сундук, лут остаётся внутри, открывать и закрывать можно без повторного взлома. Невскрытый сундук сломать нельзя; после вскрытия при разрушении он дропает обычный `minecraft:chest` с оставшимся содержимым.
-- Лут — один бросок исходной лут-таблицы сундука; шанс x2 — 15/20/20%, x3 — 1/3/3% для easy/medium/hard. Число бросков фиксируется в профиле сундука при генерации.
+- The only valid lockpick is `gothiclockpicking:lockpick`, crafted with the mod's recipe. Custom lockpick items are not supported.
+- Lockpicking skill comes from the scoreboard objective `stat_lockpicking` by default (levels 0/1/2). Higher levels allow more mistakes and remove some links between plates.
+- Level 0: 1 mistake; breaking a pick resets all plates to their start. Levels 1 and 2: 2 and 3 mistakes; progress is kept.
+- By default, chests are **shared**: the first player to unlock it turns it into a normal chest, loot stays inside, and it can be closed and reopened without picking again. An unopened locked chest cannot be broken in survival; creative-mode players can remove it directly. After unlocking, breaking it drops a normal `minecraft:chest` with the remaining contents.
+- Loot is one roll of the chest's original loot table; x2 has a 15/20/20% chance and x3 a 1/3/3% chance for easy/medium/hard. The roll count is stored in the chest profile when it is generated.
 
-### Управление
+### Controls
 
-Пять действий переназначаются в **Управление → Взлом замков** (Controls → Gothic Lock Picking):
+Five actions can be remapped in **Controls → Gothic Lock Picking**:
 
-| Действие | По умолчанию |
+| Action | Default |
 |---|---|
-| Двигать пластину влево / вправо | `←` / `→` |
-| Выбрать предыдущую / следующую пластину | `↑` / `↓` |
-| Попытаться открыть | `Enter` |
-| Закрыть экран | `Esc` |
+| Move plate left / right | `←` / `→` |
+| Select previous / next plate | `↑` / `↓` |
+| Try to open | `Enter` |
+| Close the screen | `Esc` |
 
-Дополнительно **всегда** работают текущие клавиши ходьбы (по умолчанию WASD): A/D двигают пластину, W/S выбирают её. В подсказках на экране показываются красивые стрелки, пока клавиша не переназначена; после переназначения — имя новой клавиши.
+The player's current movement keys **also always work** (WASD by default): A/D move the plate, W/S select it. These are the keys assigned in Controls, not hardcoded `W/A/S/D`. The hints show pretty arrow glyphs until a key is remapped, then the new key name is shown.
 
-## Настройка
+## Configuration
 
-Файл создаётся при первом запуске: `config/gothiclockpicking-common.toml`. Основное:
+The file is created on first launch: `config/gothiclockpicking-common.toml`. The main options:
 
 ```toml
-lockpickItems = "#gothiclockpicking:lockpicks"
-
 [skill]
-    objective = "stat_lockpicking"   # цель скорборда с уровнем навыка
+    objective = "stat_lockpicking"   # scoreboard objective holding the skill level
     [skill.level0]  mistakes = 1   removedLinks = 0   resetOnBreak = true
     [skill.level1]  mistakes = 2   removedLinks = 1   resetOnBreak = false
     [skill.level2]  mistakes = 3   removedLinks = 2   resetOnBreak = false
 
 [dungeon]
     enabled = true
-    chance = 0.66                    # шанс превращения сундука структуры в замкнутый
-    mode = "SHARED"                  # или "PERSONAL" — лут каждому игроку
+    chance = 0.66                    # chance that a structure chest becomes locked
+    mode = "SHARED"                  # or "PERSONAL" for per-player loot
     lootTablePrefixes = "minecraft:chests/"
     xpMin = 5
     xpMax = 15
     [dungeon.location]
-        enabled = true               # структура влияет на веса сложности
+        enabled = true               # structure biases difficulty weights
         easyWeights = "80,15,5"
         mediumWeights = "20,60,20"
         hardWeights = "5,15,80"
 
 [debug]
-    testChestCommand = true          # включить /lockpick spawn
+    testChestCommand = true          # enables /lockpick spawn
     testChestLootTable = "minecraft:chests/simple_dungeon"
 ```
 
-Свои отмычки проще добавить через датапак в тег `gothiclockpicking:lockpicks`. Все поля, веса и формат профилей описаны в [`GUIDE.MD`](GUIDE.MD). Если конфиг уже создан, NeoForge не перезаписывает старые значения — после обновлений удалите файл или поправьте новые поля вручную.
+All fields, weights, and profile formats are described in [`GUIDE.MD`](GUIDE.MD). If a config file already exists, NeoForge does not overwrite old values — after updates, delete the file or add the new fields manually. The old `lockpickItems` key is no longer used and can be removed.
 
-## Команды
+## Commands
 
-Команды требуют права оператора (уровень 2):
-
-```sh
-/lockpick set <namespace>:<имя>             # назначить профиль сундуку под прицелом
-/lockpick reset                             # сбросить состояние сундука под прицелом
-/lockpick spawn                             # поставить замкнутый сундук перед игроком
-/lockpick spawn hard                        # с фиксированной сложностью (easy|medium|hard)
-/lockpick spawn table <лут_таблица>         # со своей лут-таблицей
-/lockpick spawn hard table <лут_таблица>    # сложность и таблица заданы явно
-```
-
-`spawn` доступна, только когда `[debug].testChestCommand = true`.
-
-## Разработка
+Commands require operator level 2:
 
 ```sh
-sh gradlew build          # полная сборка; jar в build/libs/
-sh gradlew runClient      # клиент, игровая папка run/
-sh gradlew runServer      # сервер
-sh gradlew runData        # генерация данных в src/generated/resources
-sh gradlew generateModels # пересоздать модели пластин из scripts/generate_models.py
+/lockpick set <namespace>:<name>           # assign a profile to the targeted chest
+/lockpick reset                            # reset the targeted chest's state
+/lockpick spawn                            # place a locked chest in front of the player
+/lockpick spawn hard                       # with a fixed difficulty (easy|medium|hard)
+/lockpick spawn table <loot_table>         # with a custom loot table
+/lockpick spawn hard table <loot_table>    # both difficulty and table specified
 ```
 
-Архитектура, формат профилей и NBT, детали генерации замков и лута — в [`GUIDE.MD`](GUIDE.MD). Лицензия: All Rights Reserved (см. `gradle.properties`).
+`spawn` is available only when `[debug].testChestCommand = true`.
+
+## Development
+
+```sh
+sh gradlew build          # full build; jar in build/libs/
+sh gradlew runClient      # client, game directory run/
+sh gradlew runServer      # server
+sh gradlew runData        # data generation into src/generated/resources
+sh gradlew generateModels # regenerate plate models from scripts/generate_models.py
+```
+
+Architecture, profile and NBT formats, lock and loot generation details are in [`GUIDE.MD`](GUIDE.MD). Datapack authors can use the OpenCode skill `@lockpick-profiles`, which includes ready-made lock recipes and a minimum-move checker. License: MIT (see `LICENSE`; `mod_license=MIT` in `gradle.properties`).

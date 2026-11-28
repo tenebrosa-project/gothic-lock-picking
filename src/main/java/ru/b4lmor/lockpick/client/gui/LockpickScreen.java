@@ -53,7 +53,6 @@ public class LockpickScreen extends Screen {
 
     private final BlockPos chestPos;
     private final LockpickProfile profile;
-    private final PickMatcher matcher;
     private final int maxMistakes;
     private final boolean resetOnBreak;
     private final int plates;
@@ -73,17 +72,16 @@ public class LockpickScreen extends Screen {
     private boolean solved = false;
     private float successAge = 0f;
 
-    public LockpickScreen(BlockPos chestPos, LockpickProfile profile, PickMatcher matcher,
+    public LockpickScreen(BlockPos chestPos, LockpickProfile profile,
                           int maxMistakes, boolean resetOnBreak) {
         super(Component.translatable("screen." + GothicLockPicking.MODID + ".lockpick"));
         this.chestPos = chestPos;
         this.profile = profile;
-        this.matcher = matcher;
         this.maxMistakes = Math.max(1, maxMistakes);
         this.resetOnBreak = resetOnBreak;
         this.plates = profile.plateCount();
         this.pos = profile.startPositions();
-        this.picks = matcher.count(Minecraft.getInstance().player);
+        this.picks = PickMatcher.count(Minecraft.getInstance().player);
         this.anim = new float[plates];
         this.pinTop = new float[plates];
         for (int i = 0; i < plates; i++) {
@@ -286,7 +284,7 @@ public class LockpickScreen extends Screen {
 
         g.fill(x, y, x + boxW, y + boxH, 0xAA000000);
         g.renderOutline(x, y, boxW, boxH, empty ? 0xFFAA3333 : 0xFF808080);
-        g.renderItem(matcher.icon(Minecraft.getInstance().player), x + 6, y + 6);
+        g.renderItem(PickMatcher.icon(Minecraft.getInstance().player), x + 6, y + 6);
         g.drawString(font, text, x + 28, y + 10, empty ? 0xFFFF5555 : 0xFFFFFFFF, true);
 
         // With a single allowed mistake the counter is pointless: one failure already breaks the pick.

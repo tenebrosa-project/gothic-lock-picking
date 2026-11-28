@@ -4,7 +4,7 @@
 - Single-module NeoForge 1.21.1 mod: ModDevGradle 2.0.149, Gradle 9.2.1, Java 21 toolchain (auto-provisioned via foojay in `settings.gradle`). No CI, lint/format config, or unit test sources.
 - `@Mod` entrypoint is `src/main/java/ru/b4lmor/lockpick/GothicLockPicking.java` with `MODID = "gothiclockpicking"`. Code is split by domain: `api`, `config`, `profile`, `skill`, `registry`, `block`, `blockentity`, `loot`, `network`, `command`, `dungeon`, `client` (`gui`, `render`). Keep common code out of `client`; client-only subscribers use `Dist.CLIENT`.
 - Lombok is applied via `io.freefair.lombok` in `build.gradle`; do not add Lombok `compileOnly`/`annotationProcessor` entries to `dependencies`.
-- `tmp/` contains the old `lockpickchest` drafts and is not compiled. `GUIDE.MD` is the project guide; root `README.md` is still MDK boilerplate.
+- Old `lockpickchest` drafts are not part of the build (the `tmp/` folder is no longer present). `GUIDE.MD` is the technical guide; root `README.md` is the player-facing overview. Both are in English.
 
 ## Commands
 - `sh gradlew build` — full build. The wrapper is checked out without the execute bit, so `./gradlew` fails with permission denied.

@@ -11,14 +11,12 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import ru.b4lmor.lockpick.GothicLockPicking;
 import ru.b4lmor.lockpick.client.ClientHooks;
 
-import java.util.List;
-
 /**
- * Server -> client: open the unlock screen. The server sends everything the screen needs:
- * the lock (with skill links removed), configured pick items, skill level and mistake rules.
+ * Server -> client: open the unlock screen. The lock already has skill links removed;
+ * the screen also receives the mistake rules. Only the mod's lockpick item is accepted.
  */
-public record OpenLockpickPayload(BlockPos pos, CompoundTag profile, List<String> pickItems,
-                                  int skill, int maxMistakes, boolean resetOnBreak) implements CustomPacketPayload {
+public record OpenLockpickPayload(BlockPos pos, CompoundTag profile,
+                                  int maxMistakes, boolean resetOnBreak) implements CustomPacketPayload {
 
     public static final Type<OpenLockpickPayload> TYPE =
         new Type<>(ResourceLocation.fromNamespaceAndPath(GothicLockPicking.MODID, "open_lockpick"));
@@ -26,8 +24,6 @@ public record OpenLockpickPayload(BlockPos pos, CompoundTag profile, List<String
     public static final StreamCodec<ByteBuf, OpenLockpickPayload> CODEC = StreamCodec.composite(
         BlockPos.STREAM_CODEC, OpenLockpickPayload::pos,
         ByteBufCodecs.COMPOUND_TAG, OpenLockpickPayload::profile,
-        ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), OpenLockpickPayload::pickItems,
-        ByteBufCodecs.VAR_INT, OpenLockpickPayload::skill,
         ByteBufCodecs.VAR_INT, OpenLockpickPayload::maxMistakes,
         ByteBufCodecs.BOOL, OpenLockpickPayload::resetOnBreak,
         OpenLockpickPayload::new);

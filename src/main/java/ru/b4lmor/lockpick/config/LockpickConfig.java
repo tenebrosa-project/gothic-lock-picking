@@ -17,7 +17,6 @@ public final class LockpickConfig {
     /** Unlock rules for skill levels 0, 1, 2 (modeled after Gothic 1 Remake). */
     public record SkillRules(int maxMistakes, int removedLinks, boolean resetOnBreak) {}
 
-    private static final ModConfigSpec.ConfigValue<String> PICK_ITEMS;
     private static final ModConfigSpec.ConfigValue<String> SKILL_OBJECTIVE;
     private static final ModConfigSpec.IntValue[] MISTAKES = new ModConfigSpec.IntValue[3];
     private static final ModConfigSpec.IntValue[] REMOVED_LINKS = new ModConfigSpec.IntValue[3];
@@ -45,12 +44,6 @@ public final class LockpickConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-
-        PICK_ITEMS = b
-            .comment("Items that count as lockpicks: comma-separated item ids or #tags.",
-                "Default is the tag defined by this mod; add your own items to that tag from a datapack",
-                "or list them here, e.g. \"#gothiclockpicking:lockpicks, mymod:key_simple\"")
-            .define("lockpickItems", "#gothiclockpicking:lockpicks");
 
         b.comment("Lockpicking skill levels 0, 1, 2 (modeled after Gothic 1 Remake)").push("skill");
         SKILL_OBJECTIVE = b
@@ -136,10 +129,6 @@ public final class LockpickConfig {
         b.pop();
 
         SPEC = b.build();
-    }
-
-    public static List<String> pickItems() {
-        return Arrays.stream(PICK_ITEMS.get().split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
     }
 
     public static String skillObjective() {

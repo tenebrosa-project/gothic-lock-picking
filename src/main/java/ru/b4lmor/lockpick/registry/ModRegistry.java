@@ -29,7 +29,7 @@ public final class ModRegistry {
     public static final DeferredItem<BlockItem> LOCKPICK_CHEST_ITEM =
         ITEMS.registerSimpleBlockItem("lockpick_chest", LOCKPICK_CHEST);
 
-    /** Lockpick item; included in the gothiclockpicking:lockpicks tag read by the config. */
+    /** The only item that counts as a lockpick. */
     public static final DeferredItem<Item> LOCKPICK = ITEMS.registerSimpleItem("lockpick", new Item.Properties());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LockpickChestBlockEntity>> LOCKPICK_CHEST_BE =

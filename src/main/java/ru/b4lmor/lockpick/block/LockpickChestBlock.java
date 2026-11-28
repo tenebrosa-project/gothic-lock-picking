@@ -73,18 +73,17 @@ public class LockpickChestBlock extends ChestBlock {
                 Component.translatable("message." + GothicLockPicking.MODID + ".already_looted"), true);
             return;
         }
-        int skill = LockpickSkill.get(player);
-        LockpickConfig.SkillRules rules = LockpickConfig.skillRules(skill);
+        LockpickConfig.SkillRules rules = LockpickConfig.skillRules(LockpickSkill.get(player));
         LockpickProfile effective = profile.withRemovedLinks(rules.removedLinks());
         PacketDistributor.sendToPlayer(player, new OpenLockpickPayload(
-            pos, effective.save(), LockpickConfig.pickItems(), skill, rules.maxMistakes(), rules.resetOnBreak()));
+            pos, effective.save(), rules.maxMistakes(), rules.resetOnBreak()));
     }
 
-    /** A locked chest cannot be broken by a player, with any tool or in creative. */
+    /** A locked chest cannot be broken in survival; creative-mode players may remove it. */
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
                                        boolean willHarvest, FluidState fluid) {
-        if (isLocked(level, pos)) {
+        if (isLocked(level, pos) && !player.isCreative()) {
             if (player instanceof ServerPlayer sp) {
                 sp.displayClientMessage(
                     Component.translatable("message." + GothicLockPicking.MODID + ".chest_locked"), true);
