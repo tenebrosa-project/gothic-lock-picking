@@ -1,0 +1,13 @@
+{
+  "itemGroup.gothiclockpicking": "Example Mod Tab",
+  "block.gothiclockpicking.example_block": "Example Block",
+  "item.gothiclockpicking.example_item": "Example Item",
+
+  "gothiclockpicking.configuration.title": "Gothic Lock Picking Configs",
+  "gothiclockpicking.configuration.section.gothiclockpicking.common.toml": "Gothic Lock Picking Configs",
+  "gothiclockpicking.configuration.section.gothiclockpicking.common.toml.title": "Gothic Lock Picking Configs",
+  "gothiclockpicking.configuration.items": "Item List",
+  "gothiclockpicking.configuration.logDirtBlock": "Log Dirt Block",
+  "gothiclockpicking.configuration.magicNumberIntroduction": "Magic Number Text",
+  "gothiclockpicking.configuration.magicNumber": "Magic Number"
+}
