@@ -1,25 +1,102 @@
+# Gothic Lock Picking
 
-Installation information
-=======
+Мод добавляет в Minecraft сундуки со взломом замка-мини-игры на пластинах — по мотивам Gothic 1 Remake. Замок можно открыть только отмычкой, подобрав правильные позиции пластин; ошибки ломают отмычку, а навык взлома упрощает схему.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+Сундуки с замками появляются сами: нетронутые ванильные сундуки в структурах с шансом **66%** превращаются в замкнутые. Сложность и лут зависят от того, где находится сундук. Для авторов карт есть свои готовые профили замков и команды.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Требования
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+- Minecraft **1.21.1**
+- NeoForge **21.1.268** (диапазон загрузчика `[1,)`)
+- Java **21** — только для сборки из исходников; игроку достаточно NeoForge
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Сторонние моды не требуются. Мод работает и на клиенте, и на сервере; правила присылаются клиенту при открытии экрана взлома.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Установка
+
+1. Соберите мод: `sh gradlew build` (в репозитории `gradlew` без execute-бита, поэтому `sh` обязателен).
+2. Возьмите `build/libs/gothiclockpicking-1.0.0.jar`.
+3. Положите jar в папку `mods` и клиента, и сервера.
+
+Готовые сборки пока не публикуются — установка только через сборку из репозитория.
+
+## Что нужно знать игроку
+
+- Отмычки крафтятся по рецепту мода; также подходят любые предметы из тега `gothiclockpicking:lockpicks`.
+- Навык взлома по умолчанию берётся из цели скорборда `stat_lockpicking` (уровни 0/1/2). Чем выше уровень, тем больше ошибок разрешено и тем больше связей между пластинами убирается.
+- Уровень 0: 1 ошибка, при поломке отмычки пластины сбрасываются на старт. Уровни 1 и 2: 2 и 3 ошибки, прогресс сохраняется.
+- По умолчанию сундуки **общие**: первый вскрывший превращает замок в обычный сундук, лут остаётся внутри, открывать и закрывать можно без повторного взлома. Невскрытый сундук сломать нельзя; после вскрытия при разрушении он дропает обычный `minecraft:chest` с оставшимся содержимым.
+- Лут — один бросок исходной лут-таблицы сундука; шанс x2 — 15/20/20%, x3 — 1/3/3% для easy/medium/hard. Число бросков фиксируется в профиле сундука при генерации.
+
+### Управление
+
+Пять действий переназначаются в **Управление → Взлом замков** (Controls → Gothic Lock Picking):
+
+| Действие | По умолчанию |
+|---|---|
+| Двигать пластину влево / вправо | `←` / `→` |
+| Выбрать предыдущую / следующую пластину | `↑` / `↓` |
+| Попытаться открыть | `Enter` |
+| Закрыть экран | `Esc` |
+
+Дополнительно **всегда** работают текущие клавиши ходьбы (по умолчанию WASD): A/D двигают пластину, W/S выбирают её. В подсказках на экране показываются красивые стрелки, пока клавиша не переназначена; после переназначения — имя новой клавиши.
+
+## Настройка
+
+Файл создаётся при первом запуске: `config/gothiclockpicking-common.toml`. Основное:
+
+```toml
+lockpickItems = "#gothiclockpicking:lockpicks"
+
+[skill]
+    objective = "stat_lockpicking"   # цель скорборда с уровнем навыка
+    [skill.level0]  mistakes = 1   removedLinks = 0   resetOnBreak = true
+    [skill.level1]  mistakes = 2   removedLinks = 1   resetOnBreak = false
+    [skill.level2]  mistakes = 3   removedLinks = 2   resetOnBreak = false
+
+[dungeon]
+    enabled = true
+    chance = 0.66                    # шанс превращения сундука структуры в замкнутый
+    mode = "SHARED"                  # или "PERSONAL" — лут каждому игроку
+    lootTablePrefixes = "minecraft:chests/"
+    xpMin = 5
+    xpMax = 15
+    [dungeon.location]
+        enabled = true               # структура влияет на веса сложности
+        easyWeights = "80,15,5"
+        mediumWeights = "20,60,20"
+        hardWeights = "5,15,80"
+
+[debug]
+    testChestCommand = true          # включить /lockpick spawn
+    testChestLootTable = "minecraft:chests/simple_dungeon"
+```
+
+Свои отмычки проще добавить через датапак в тег `gothiclockpicking:lockpicks`. Все поля, веса и формат профилей описаны в [`GUIDE.MD`](GUIDE.MD). Если конфиг уже создан, NeoForge не перезаписывает старые значения — после обновлений удалите файл или поправьте новые поля вручную.
+
+## Команды
+
+Команды требуют права оператора (уровень 2):
+
+```sh
+/lockpick set <namespace>:<имя>             # назначить профиль сундуку под прицелом
+/lockpick reset                             # сбросить состояние сундука под прицелом
+/lockpick spawn                             # поставить замкнутый сундук перед игроком
+/lockpick spawn hard                        # с фиксированной сложностью (easy|medium|hard)
+/lockpick spawn table <лут_таблица>         # со своей лут-таблицей
+/lockpick spawn hard table <лут_таблица>    # сложность и таблица заданы явно
+```
+
+`spawn` доступна, только когда `[debug].testChestCommand = true`.
+
+## Разработка
+
+```sh
+sh gradlew build          # полная сборка; jar в build/libs/
+sh gradlew runClient      # клиент, игровая папка run/
+sh gradlew runServer      # сервер
+sh gradlew runData        # генерация данных в src/generated/resources
+sh gradlew generateModels # пересоздать модели пластин из scripts/generate_models.py
+```
+
+Архитектура, формат профилей и NBT, детали генерации замков и лута — в [`GUIDE.MD`](GUIDE.MD). Лицензия: All Rights Reserved (см. `gradle.properties`).
