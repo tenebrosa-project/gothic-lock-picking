@@ -1,0 +1,8 @@
+{
+  "start": [3, -3, 2, -1, 1, -2],
+  "mode": "personal",
+  "xp": { "min": 30, "max": 60 },
+  "loot": [
+    { "id": "minecraft:emerald", "count": 3 }
+  ]
+}

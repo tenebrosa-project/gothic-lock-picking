@@ -46,7 +46,7 @@ authors="b4lmor"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-todo
+Lockpicking chests with a plate minigame inspired by Gothic 1 Remake.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

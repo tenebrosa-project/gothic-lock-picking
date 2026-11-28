@@ -6,6 +6,7 @@ out/
 # Minecraft dev runs (saves, configs, logs, crash reports)
 /run/
 /run-data/
+/logs/
 
 # Local Maven publishing target (see build.gradle)
 /repo/

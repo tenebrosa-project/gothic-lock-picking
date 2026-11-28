@@ -1,0 +1,12 @@
+{
+  "start": [2, -1, 1, -2],
+  "links": {
+    "0": { "1": 1, "2": 1, "3": -1 }
+  },
+  "mode": "personal",
+  "xp": { "min": 15, "max": 30 },
+  "loot": [
+    { "id": "minecraft:gold_ingot", "count": 4 },
+    { "id": "minecraft:diamond", "count": 1, "slot": 13 }
+  ]
+}
