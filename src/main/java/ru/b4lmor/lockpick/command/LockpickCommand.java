@@ -28,6 +28,7 @@ import ru.b4lmor.lockpick.GothicLockPicking;
 import ru.b4lmor.lockpick.blockentity.LockpickChestBlockEntity;
 import ru.b4lmor.lockpick.config.LockpickConfig;
 import ru.b4lmor.lockpick.dungeon.WorldChestGenerator;
+import ru.b4lmor.lockpick.menu.ChestConfigurator;
 import ru.b4lmor.lockpick.profile.LockpickProfile;
 import ru.b4lmor.lockpick.profile.LockpickProfileManager;
 import ru.b4lmor.lockpick.profile.ProfileGenerator;
@@ -37,11 +38,14 @@ import java.util.Locale;
 
 /**
  * /lockpick set &lt;profile&gt; and /lockpick reset target the chest under the crosshair.
+ * /lockpick config opens the in-game editor for the chest under the crosshair.
  * /lockpick spawn places a generated world-style locked chest in front of the player
  * (only when enabled in the config).
  */
 @EventBusSubscriber(modid = GothicLockPicking.MODID)
 public final class LockpickCommand {
+
+    private static final int REQUIRED_PERMISSION_LEVEL = 2;
 
     private static final List<ResourceLocation> SUGGESTED_TABLES = List.of(
         ResourceLocation.withDefaultNamespace("chests/simple_dungeon"),
@@ -51,13 +55,18 @@ public final class LockpickCommand {
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("lockpick")
-            .requires(src -> src.hasPermission(2))
+            .requires(src -> src.hasPermission(REQUIRED_PERMISSION_LEVEL))
             .then(Commands.literal("set")
+                .requires(src -> src.hasPermission(REQUIRED_PERMISSION_LEVEL))
                 .then(Commands.argument("profile", ResourceLocationArgument.id())
                     .suggests((ctx, b) -> SharedSuggestionProvider.suggestResource(LockpickProfileManager.ids(), b))
                     .executes(ctx -> set(ctx.getSource(), ResourceLocationArgument.getId(ctx, "profile")))))
             .then(Commands.literal("reset")
-                .executes(ctx -> reset(ctx.getSource())));
+                .requires(src -> src.hasPermission(REQUIRED_PERMISSION_LEVEL))
+                .executes(ctx -> reset(ctx.getSource())))
+            .then(Commands.literal("config")
+                .requires(src -> src.hasPermission(REQUIRED_PERMISSION_LEVEL))
+                .executes(ctx -> config(ctx.getSource())));
 
         if (LockpickConfig.testChestCommand()) {
             root = root.then(spawnCommand());
@@ -67,6 +76,7 @@ public final class LockpickCommand {
 
     private static LiteralArgumentBuilder<CommandSourceStack> spawnCommand() {
         return Commands.literal("spawn")
+            .requires(src -> src.hasPermission(REQUIRED_PERMISSION_LEVEL))
             .executes(ctx -> spawn(ctx.getSource(), null, defaultTable()))
             .then(Commands.argument("difficulty", StringArgumentType.word())
                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(List.of("easy", "medium", "hard"), b))
@@ -177,6 +187,18 @@ public final class LockpickCommand {
         }
         be.resetState();
         src.sendSuccess(() -> Component.literal("Chest state reset"), true);
+        return 1;
+    }
+
+    private static int config(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer player = src.getPlayerOrException();
+        HitResult hit = player.pick(6, 0, false);
+        if (!(hit instanceof BlockHitResult bhr) || hit.getType() != HitResult.Type.BLOCK
+            || !ChestConfigurator.isConfigurable(player.serverLevel(), bhr.getBlockPos())) {
+            src.sendFailure(Component.literal("Look at a single chest or a lockpick chest"));
+            return 0;
+        }
+        ChestConfigurator.open(player, bhr.getBlockPos());
         return 1;
     }
 

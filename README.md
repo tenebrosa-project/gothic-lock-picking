@@ -17,14 +17,15 @@ No other mods are required. The mod runs on both client and server; the rules ar
 ## Installation
 
 1. Build the mod: `sh gradlew build` (this repository's `gradlew` has no execute bit, so `sh` is required).
-2. Take `build/libs/gothiclockpicking-1.0.0.jar`.
+2. Take `build/libs/gothiclockpicking-1.0.1-1.21.1.jar`.
 3. Put the jar into the `mods` folder on both the client and the server.
 
 Prebuilt releases are not published yet — install by building from the repository.
 
 ## What players should know
 
-- The only valid lockpick is `gothiclockpicking:lockpick`, crafted with the mod's recipe. Custom lockpick items are not supported.
+- Lockpicks are `gothiclockpicking:lockpick` (crafted in a 3x3 grid: emerald at bottom-left, stick in the center, iron ingot at top-right; yields 2) and `gothiclockpicking:lockpick_default`. Both are accepted by locks; with neither in inventory, the lock screen shows the default lockpick icon with `x0`.
+- All mod items are in their own creative tab, **Gothic Lock Picking**.
 - Lockpicking skill comes from the scoreboard objective `stat_lockpicking` by default (levels 0/1/2). Higher levels allow more mistakes and remove some links between plates.
 - Level 0: 1 mistake; breaking a pick resets all plates to their start. Levels 1 and 2: 2 and 3 mistakes; progress is kept.
 - By default, chests are **shared**: the first player to unlock it turns it into a normal chest, loot stays inside, and it can be closed and reopened without picking again. An unopened locked chest cannot be broken in survival; creative-mode players can remove it directly. After unlocking, breaking it drops a normal `minecraft:chest` with the remaining contents.
@@ -80,12 +81,15 @@ Commands require operator level 2:
 
 ```sh
 /lockpick set <namespace>:<name>           # assign a profile to the targeted chest
+/lockpick config                           # edit plates and loot of the targeted chest in game
 /lockpick reset                            # reset the targeted chest's state
 /lockpick spawn                            # place a locked chest in front of the player
 /lockpick spawn hard                       # with a fixed difficulty (easy|medium|hard)
 /lockpick spawn table <loot_table>         # with a custom loot table
 /lockpick spawn hard table <loot_table>    # both difficulty and table specified
 ```
+
+`/lockpick config` first step also has a loot-mode toggle (**Individual** = per-player loot, **Global** = first opener unlocks a shared chest) and a name field: enter a name (a-z, 0-9, `_`) to also save the setup as a profile in `config/gothiclockpicking/data/gothiclockpicking/lockpick_profiles/<name>.json`. The chest is then bound to `gothiclockpicking:<name>`, and the same profile can be assigned to other chests with `/lockpick set gothiclockpicking:<name>` (saved profiles load on `/reload`/restart). Leave the name empty to store the configuration inline in the chest.
 
 `spawn` is available only when `[debug].testChestCommand = true`.
 

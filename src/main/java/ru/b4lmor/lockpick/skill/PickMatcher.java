@@ -6,11 +6,11 @@ import net.minecraft.world.item.ItemStack;
 
 import ru.b4lmor.lockpick.registry.ModRegistry;
 
-/** Only the mod's own lockpick item counts; it cannot be replaced by a config or tag. */
+/** Mod lockpick items. Both variants work. */
 public final class PickMatcher {
 
     public static boolean matches(ItemStack stack) {
-        return !stack.isEmpty() && stack.is(ModRegistry.LOCKPICK.get());
+        return !stack.isEmpty() && (stack.is(ModRegistry.LOCKPICK.get()) || stack.is(ModRegistry.LOCKPICK_DEFAULT.get()));
     }
 
     public static int count(Player player) {
@@ -37,14 +37,14 @@ public final class PickMatcher {
         return false;
     }
 
-    /** HUD icon: a carried pick, or the mod item itself when none is carried. */
+    /** HUD icon: a carried pick, or the default lockpick icon when none is carried. */
     public static ItemStack icon(Player player) {
         Inventory inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack stack = inv.getItem(i);
             if (matches(stack)) return stack.copyWithCount(1);
         }
-        return new ItemStack(ModRegistry.LOCKPICK.get());
+        return new ItemStack(ModRegistry.LOCKPICK_DEFAULT.get());
     }
 
     private PickMatcher() {}

@@ -6,10 +6,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 import ru.b4lmor.lockpick.GothicLockPicking;
+import ru.b4lmor.lockpick.client.gui.ChestConfigScreen;
 import ru.b4lmor.lockpick.client.render.LockpickChestItemRenderer;
 import ru.b4lmor.lockpick.client.render.LockpickChestRenderer;
 import ru.b4lmor.lockpick.client.render.LockpickModels;
@@ -22,6 +24,11 @@ public final class ClientSetup {
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(LockpickModels.PLATE);
         event.register(LockpickModels.PIN);
+    }
+
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModRegistry.CHEST_CONFIG_MENU.get(), ChestConfigScreen::new);
     }
 
     @SubscribeEvent

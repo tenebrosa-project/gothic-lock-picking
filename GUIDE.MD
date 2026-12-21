@@ -184,6 +184,7 @@ To achieve this, every dependent plate gets exactly one random outgoing link (3â
 
 ```sh
 /lockpick set <namespace>:<name>   # assign a profile to the chest under the crosshair (range 6), reset its state
+/lockpick config                  # in-game editor: plates, links, start positions, loot mode, loot; optional profile name
 /lockpick reset                   # forget unlockers / close a shared chest and clear it
 /lockpick spawn                   # place a locked chest in front of the player, like a structure chest
 /lockpick spawn hard              # same, with a fixed difficulty (easy|medium|hard)
@@ -197,6 +198,14 @@ Commands require operator level 2. The same can be done with block NBT:
 `/data merge block <x> <y> <z> {Profile:"gothiclockpicking:easy"}`.
 
 A chest without a profile behaves normally. Custom profiles can live in any namespace.
+
+The editor's first step toggles loot mode: `PERSONAL` (individual loot per player) or `SHARED` (global chest after the first unlock). It is stored in the profile's `mode` field for both inline and named profiles.
+
+Profiles saved from `/lockpick config` are written as datapack-style JSON to
+`config/gothiclockpicking/data/<namespace>/lockpick_profiles/<name>.json` and registered under
+`<namespace>:<name>`. They include fixed loot with slot indices and item components, and are loaded on
+resource reload/restart. When a name is entered, the edited chest is bound to the saved profile id;
+otherwise the configuration is stored inline in the block NBT (`InlineProfile` + `InlineLoot`).
 
 ## 8. API for other mods
 

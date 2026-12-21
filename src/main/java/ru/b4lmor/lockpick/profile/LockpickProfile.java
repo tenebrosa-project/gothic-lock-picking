@@ -66,6 +66,28 @@ public final class LockpickProfile {
         return new LockpickProfile(start, newLinks, mode, lootTable, loot, lootRolls, luckBonus, xpMin, xpMax);
     }
 
+    /** Copy of the link matrix, see the class description. */
+    public int[][] links() {
+        int[][] copy = new int[links.length][];
+        for (int i = 0; i < links.length; i++) copy[i] = links[i].clone();
+        return copy;
+    }
+
+    /** Same reward and mode, different plates. */
+    public LockpickProfile withLock(int[] newStart, int[][] newLinks) {
+        return new LockpickProfile(newStart, newLinks, mode, lootTable, loot, lootRolls, luckBonus, xpMin, xpMax);
+    }
+
+    /** Same lock, different loot. */
+    public LockpickProfile withLoot(List<LootEntry> newLoot, @Nullable ResourceLocation table, int rolls) {
+        return new LockpickProfile(start, links, mode, table, newLoot, rolls, luckBonus, xpMin, xpMax);
+    }
+
+    /** Same lock and loot, different sharing mode. */
+    public LockpickProfile withMode(LootMode newMode) {
+        return new LockpickProfile(start, links, newMode, lootTable, loot, lootRolls, luckBonus, xpMin, xpMax);
+    }
+
     public int plateCount() {
         return start.length;
     }
@@ -273,6 +295,45 @@ public final class LockpickProfile {
             }
         }
         return builder.build();
+    }
+
+    /** JSON form for saved/exported profiles, including fixed loot with slot positions. */
+    public JsonObject toJson() {
+        JsonObject json = new JsonObject();
+        JsonArray arr = new JsonArray();
+        for (int p : start) arr.add(p);
+        json.add("start", arr);
+        JsonObject linksObj = new JsonObject();
+        for (int i = 0; i < links.length; i++) {
+            boolean has = false;
+            JsonObject row = new JsonObject();
+            for (int j = 0; j < links[i].length; j++) {
+                if (links[i][j] != 0) { row.addProperty(String.valueOf(j), links[i][j]); has = true; }
+            }
+            if (has) linksObj.add(String.valueOf(i), row);
+        }
+        json.add("links", linksObj);
+        json.addProperty("mode", mode.name().toLowerCase(java.util.Locale.ROOT));
+        if (lootTable != null) json.addProperty("loot_table", lootTable.toString());
+        if (!loot.isEmpty()) {
+            JsonArray lootArr = new JsonArray();
+            for (LootEntry entry : loot) {
+                JsonObject el = ItemStack.CODEC.encodeStart(JsonOps.INSTANCE, entry.stack())
+                    .getOrThrow(IllegalArgumentException::new).getAsJsonObject();
+                el.addProperty("slot", entry.slot());
+                lootArr.add(el);
+            }
+            json.add("loot", lootArr);
+        }
+        json.addProperty("loot_rolls", lootRolls);
+        json.addProperty("luck_bonus", luckBonus);
+        if (xpMin != 0 || xpMax != 0) {
+            JsonObject xp = new JsonObject();
+            xp.addProperty("min", xpMin);
+            xp.addProperty("max", xpMax);
+            json.add("xp", xp);
+        }
+        return json;
     }
 
     /** NBT form sent to the client and used for inline (generated) profiles. Fixed loot is not serialized. */
