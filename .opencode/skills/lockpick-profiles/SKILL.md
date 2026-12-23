@@ -13,7 +13,7 @@ Use this skill when you need to design or validate a JSON lock profile for `goth
 
 ## Read before starting
 
-1. `../../../GUIDE.MD` — profile and lockpicking mechanics sections.
+1. `../../../README.md` — profile, configuration, and lockpicking mechanics sections.
 2. `../../../src/main/java/ru/b4lmor/lockpick/profile/LockpickProfile.java` — exact move rules, limits, and BFS.
 3. Ready-made examples: `../../../src/main/resources/data/gothiclockpicking/lockpick_profiles/`.
 
