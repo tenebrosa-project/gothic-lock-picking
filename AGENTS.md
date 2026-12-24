@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project shape
-- Single-module NeoForge 1.21.1 mod: ModDevGradle 2.0.149, Gradle 9.2.1, Java 21 toolchain (auto-provisioned via foojay in `settings.gradle`). No CI, lint/format config, or unit test sources.
+- Single-module NeoForge 1.21.1 mod: ModDevGradle 2.0.149, Gradle 9.2.1, Java 21 toolchain (auto-provisioned via foojay in `settings.gradle`), `.github/workflows/build.yml`. No lint/format config or unit test sources.
 - `@Mod` entrypoint is `src/main/java/ru/b4lmor/lockpick/GothicLockPicking.java` with `MODID = "gothiclockpicking"`. Code is split by domain: `api`, `config`, `profile`, `skill`, `registry`, `block`, `blockentity`, `loot`, `network`, `command`, `dungeon`, `client` (`gui`, `render`). Keep common code out of `client`; client-only subscribers use `Dist.CLIENT`.
 - Lombok is applied via `io.freefair.lombok` in `build.gradle`; do not add Lombok `compileOnly`/`annotationProcessor` entries to `dependencies`.
 - Old `lockpickchest` drafts are not part of the build (the `tmp/` folder is no longer present). All documentation is in `README.md` (standard structure, English) and `CHANGELOG.md`; separate documentation files such as `GUIDE.MD` are forbidden. See root `AGENTS.md` for the workspace standard.

@@ -1,6 +1,7 @@
 # Gothic Lock Picking
 
 [![Release](https://img.shields.io/github/v/release/tenebrosa-project/gothic-lock-picking?label=version)](https://github.com/tenebrosa-project/gothic-lock-picking/releases)
+[![Build](https://github.com/tenebrosa-project/gothic-lock-picking/actions/workflows/build.yml/badge.svg)](https://github.com/tenebrosa-project/gothic-lock-picking/actions/workflows/build.yml)
 [![License](https://img.shields.io/github/license/tenebrosa-project/gothic-lock-picking)](LICENSE)
 [![CurseForge](https://img.shields.io/badge/CurseForge-Download-orange?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/gothic-lock-picking)
 

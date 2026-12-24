@@ -12,6 +12,7 @@ version on the jar file, not part of the semver version.
 
 - Standardized `README.md` and `CHANGELOG.md` to the workspace documentation format; merged `GUIDE.MD` into
   `README.md` and removed it.
+- Added the GitHub Actions `build.yml` workflow and build badge to `README.md`.
 
 ## [1.0.1]
 
